@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">BGReplace</string>
+    <string name="permission_camera_rationale">Для работы приложения необходим доступ к камере</string>
+    <string name="bg_video_1">Фон 1</string>
+    <string name="bg_video_2">Фон 2</string>
+    <string name="bg_video_3">Фон 3</string>
+</resources>

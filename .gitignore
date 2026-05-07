@@ -1,0 +1,193 @@
+# ============================================================
+#  Android Studio / Kotlin / Gradle — .gitignore
+# ============================================================
+
+# -------------------------------------------------------
+# Gradle
+# -------------------------------------------------------
+.gradle/
+build/
+/*/build/
+/*/*/build/
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# -------------------------------------------------------
+# Android build output
+# -------------------------------------------------------
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+bin/
+gen/
+out/
+/out/
+obj/
+
+# -------------------------------------------------------
+# Local config (SDK path, signing, etc.)
+# -------------------------------------------------------
+local.properties
+*.signing/
+keystore.properties
+
+# Keystore — раскомментируй, если не хочешь хранить в репо
+#*.jks
+#*.keystore
+
+# -------------------------------------------------------
+# IntelliJ / Android Studio — IDE files
+# -------------------------------------------------------
+*.iml
+*.ipr
+*.iws
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/usage.statistics.xml
+.idea/**/dictionaries
+.idea/**/shelf
+.idea/**/contentModel.xml
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/dbnavigator.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+.idea/**/mongoSettings.xml
+.idea/**/replstate.xml
+.idea/**/httpRequests
+.idea/caches/
+.idea/caches/build_file_checksums.ser
+.idea/sonarlint/
+.idea/.name
+.idea/compiler.xml
+.idea/copyright/
+.idea/encodings.xml
+.idea/misc.xml
+.idea/modules.xml
+.idea/scopes/
+.idea/vcs.xml
+cmake-build-*/
+
+# -------------------------------------------------------
+# Android Studio — специфичные папки
+# -------------------------------------------------------
+captures/
+.navigation/
+.externalNativeBuild/
+.idea_modules/
+freeline.py
+freeline/
+freeline_project_description.json
+
+# -------------------------------------------------------
+# Google Services / Firebase
+# -------------------------------------------------------
+google-services.json
+
+# -------------------------------------------------------
+# Crashlytics / Fabric
+# -------------------------------------------------------
+com_crashlytics_export_strings.xml
+crashlytics.properties
+crashlytics-build.properties
+fabric.properties
+
+# -------------------------------------------------------
+# Fastlane
+# -------------------------------------------------------
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots
+fastlane/test_output
+fastlane/readme.md
+
+# -------------------------------------------------------
+# Proguard (Eclipse legacy)
+# -------------------------------------------------------
+proguard/
+
+# -------------------------------------------------------
+# Логи и временные файлы
+# -------------------------------------------------------
+*.log
+*.stackdump
+*~
+*.swp
+.mtj.tmp/
+hs_err_pid*
+
+# -------------------------------------------------------
+# Java / Kotlin package archives
+# -------------------------------------------------------
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# BlueJ
+*.ctxt
+
+# -------------------------------------------------------
+# JIRA / Atlassian
+# -------------------------------------------------------
+atlassian-ide-plugin.xml
+
+# -------------------------------------------------------
+# macOS
+# -------------------------------------------------------
+.DS_Store
+.DS_Store?
+.AppleDouble
+.LSOverride
+.Spotlight-V100
+.Trashes
+.DocumentRevisions-V100
+.fseventsd
+.TemporaryItems
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+.apdisk
+Icon
+
+# -------------------------------------------------------
+# Windows
+# -------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# -------------------------------------------------------
+# Linux
+# -------------------------------------------------------
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# -------------------------------------------------------
+# Legacy Eclipse
+# -------------------------------------------------------
+.classpath
+.project
+.cproject
+.settings/
+gen-external-apklibs
