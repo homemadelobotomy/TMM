@@ -9,10 +9,6 @@ import androidx.compose.ui.Modifier
 import com.example.bgreplace.ui.camera.CameraScreen
 import com.example.bgreplace.ui.theme.BGReplaceTheme
 
-/**
- * Единственная Activity приложения.
- * Устанавливает Compose-контент и полноэкранный режим (edge-to-edge).
- */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

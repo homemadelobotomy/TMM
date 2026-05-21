@@ -30,18 +30,7 @@ import com.google.accompanist.permissions.isGranted
 import com.google.accompanist.permissions.rememberPermissionState
 import com.google.accompanist.permissions.shouldShowRationale
 
-/**
- * Главный экран приложения.
- *
- * Структура (Z-слои снизу вверх):
- *  1. Итоговый Bitmap с заменённым фоном (composedFrame из ViewModel)
- *  2. TrackingOverlay — bbox и ID людей
- *  3. BackgroundSelector — панель выбора фона (внизу экрана)
- *  4. PreviewView скрыт (используется только для инициализации CameraX)
- *
- * Запрос разрешения на камеру обрабатывается через Accompanist Permissions.
- * (добавь зависимость: com.google.accompanist:accompanist-permissions:0.36.0)
- */
+
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun CameraScreen(
@@ -52,21 +41,20 @@ fun CameraScreen(
 
     val cameraPermission = rememberPermissionState(Manifest.permission.CAMERA)
     val composedFrame by viewModel.composedFrame.collectAsState()
-    val trackedPersons by viewModel.trackedPersons.collectAsState()
     val selectedBackground by viewModel.selectedBackground.collectAsState()
     val isInitialized by viewModel.isInitialized.collectAsState()
 
     val useFrontCamera by viewModel.useFrontCamera.collectAsState()
-// Запоминаем ссылку на CameraManager чтобы переключать камеру
+
     val cameraManagerRef = remember { mutableStateOf<CameraManager?>(null) }
     val previewViewRef = remember { mutableStateOf<PreviewView?>(null) }
 
-    // Инициализируем ViewModel при первом запуске
+
     LaunchedEffect(Unit) {
         viewModel.initialize()
     }
 
-    // Запрашиваем разрешение при первом запуске
+
     LaunchedEffect(Unit) {
         if (!cameraPermission.status.isGranted) {
             cameraPermission.launchPermissionRequest()
@@ -75,15 +63,15 @@ fun CameraScreen(
 
     when {
         cameraPermission.status.isGranted -> {
-            // Основной экран с камерой
+
             Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
 
-                // Слой 1: Итоговый скомпонованный кадр
+
                 composedFrame?.let { bitmap ->
                     ComposedFrameView(bitmap = bitmap)
                 }
 
-                // Слой 2: Скрытый PreviewView (нужен для CameraX инициализации)
+
                 AndroidView(
                     factory = { ctx ->
                         PreviewView(ctx).apply {
@@ -103,7 +91,7 @@ fun CameraScreen(
                                 cameraManagerRef.value = manager
                                 manager.start(previewView, useFrontCamera)
                             } else {
-                                // Переключение камеры без пересоздания
+
                                 cameraManagerRef.value?.switchCamera(previewView, useFrontCamera)
                             }
                         }
@@ -119,15 +107,10 @@ fun CameraScreen(
                         )
                     }
                 }
-                // Слой 3: Tracking overlay (bbox + ID)
-                if (trackedPersons.isNotEmpty()) {
-                    TrackingOverlay(
-                        trackedPersons = trackedPersons,
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
 
-                // Индикатор загрузки пока не инициализировано
+
+
+
                 if (!isInitialized || composedFrame == null) {
                     Box(
                         modifier = Modifier.fillMaxSize(),
@@ -144,7 +127,7 @@ fun CameraScreen(
                         }
                     }
                 }
-                // Кнопка переключения камеры
+
                 IconButton(
                     onClick = { viewModel.toggleCamera() },
                     modifier = Modifier
@@ -162,7 +145,7 @@ fun CameraScreen(
                         )
                     }
                 }
-                // Слой 4: Панель выбора фона (снизу)
+
                 BackgroundSelector(
                     currentBackground = selectedBackground,
                     onBackgroundSelected = { source ->
@@ -171,27 +154,20 @@ fun CameraScreen(
                     modifier = Modifier.align(Alignment.BottomCenter)
                 )
 
-                // Счётчик людей (верхний правый угол)
-                if (trackedPersons.isNotEmpty()) {
-                    PersonCountBadge(
-                        count = trackedPersons.size,
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .padding(16.dp)
-                    )
-                }
+
+
             }
         }
 
         cameraPermission.status.shouldShowRationale -> {
-            // Показываем объяснение почему нужна камера
+
             PermissionRationaleScreen(
                 onRequestPermission = { cameraPermission.launchPermissionRequest() }
             )
         }
 
         else -> {
-            // Разрешение отклонено
+
             PermissionDeniedScreen()
         }
     }

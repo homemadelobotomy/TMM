@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Color(0xFF4FC3F7),       // голубой акцент
+    primary = Color(0xFF4FC3F7),
     onPrimary = Color(0xFF003554),
     secondary = Color(0xFF81C784),
     background = Color(0xFF000000),

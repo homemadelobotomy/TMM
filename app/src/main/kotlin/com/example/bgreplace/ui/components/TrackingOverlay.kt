@@ -14,13 +14,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.bgreplace.model.TrackedPerson
 
-/**
- * Compose-компонент: рисует bounding boxes и track ID для каждого
- * обнаруженного человека поверх кадра.
- *
- * Координаты bbox нормализованы [0..1], масштабируются под размер Canvas.
- * Каждому ID соответствует уникальный цвет из палитры.
- */
+
 @Composable
 fun TrackingOverlay(
     trackedPersons: List<TrackedPerson>,
@@ -82,10 +76,6 @@ fun TrackingOverlay(
     }
 }
 
-/**
- * Возвращает уникальный цвет для каждого track ID.
- * Используем HSL: разные оттенки при одинаковой насыщенности.
- */
 private fun trackColor(id: Int): Color {
     val hue = (id * 137.508f) % 360f  // золотое соотношение для равномерного распределения
     return Color.hsl(hue, saturation = 0.9f, lightness = 0.55f)
